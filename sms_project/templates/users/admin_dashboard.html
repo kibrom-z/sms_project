@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+
+{% block title %}Admin Dashboard{% endblock %}
+
+{% block content %}
+<div class="container" style="max-width:1100px;margin:30px auto;padding:0 20px;">
+  <h2 style="margin-bottom:16px;">Admin Home</h2>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;">
+    <a class="card" href="{% url 'admin_manage_students' %}">Manage Students</a>
+    <a class="card" href="{% url 'admin_manage_teachers' %}">Manage Teachers</a>
+    <a class="card" href="{% url 'admin_manage_courses' %}">Manage Courses</a>
+    <a class="card" href="{% url 'admin_class_batch' %}">Class/Batch Mgmt</a>
+    <a class="card" href="{% url 'admin_reports' %}">Reports & Analytics</a>
+    <a class="card" href="{% url 'admin_settings' %}">System Settings</a>
+  </div>
+</div>
+
+<style>
+.card{display:block;background:#f8fafc;border:1px solid #e5e7eb;padding:18px;border-radius:12px;text-decoration:none;color:#111827;font-weight:600;box-shadow:0 2px 6px rgba(0,0,0,0.06)}
+.card:hover{background:#eef2ff}
+</style>
+{% endblock %}
+
+

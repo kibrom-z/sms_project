@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+
+{% block title %}Assigned Courses{% endblock %}
+
+{% block content %}
+<div style="max-width:900px;margin:30px auto;padding:0 20px;">
+  <h2 style="margin-bottom:12px;">Assigned Courses</h2>
+  {% if courses %}
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;">
+      {% for course in courses %}
+      <div style="background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:16px;">
+        <h3 style="margin:0 0 6px;">{{ course.code }} - {{ course.title }}</h3>
+        <p style="margin:0 0 6px;color:#6b7280;">Enrolled students: {{ course.enrolled_count }}</p>
+        {% if course.description %}
+          <p style="margin:0;color:#6b7280;">{{ course.description|truncatewords:25 }}</p>
+        {% endif %}
+      </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <p style="color:#6b7280;">No courses assigned by admin yet.</p>
+  {% endif %}
+</div>
+{% endblock %}
+
+

@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+
+{% block title %}Student Dashboard{% endblock %}
+
+{% block content %}
+<div class="dash-wrap">
+    <div class="dash-card">
+        <h2>Welcome, {{ request.user.first_name|default:request.user.username }}!</h2>
+        <p class="lead">This is your student dashboard.</p>
+        <div class="dash-actions">
+            <a href="{% url 'student_browse_courses' %}" class="btn">Browse Courses</a>
+            <a href="{% url 'logout' %}" class="btn btn-secondary">Logout</a>
+        </div>
+    </div>
+</div>
+
+<style>
+.dash-wrap {
+    min-height: calc(100vh - 200px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    padding: 40px 20px;
+}
+.dash-card {
+    background: #fff;
+    border-radius: 16px;
+    padding: 32px;
+    max-width: 720px;
+    width: 100%;
+    text-align: center;
+    box-shadow: 0 20px 40px rgba(0,0,0,.12);
+}
+.dash-card h2 { margin: 0 0 8px 0; color: #333; font-weight: 700; }
+.lead { color: #666; margin-bottom: 24px; }
+.dash-actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+.btn {
+    display: inline-block;
+    padding: 12px 20px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: #fff; text-decoration: none; font-weight: 600;
+    box-shadow: 0 4px 14px rgba(102,126,234,.3);
+}
+.btn:hover { transform: translateY(-1px); box-shadow: 0 6px 18px rgba(102,126,234,.4); }
+.btn-secondary { background: #94a3b8; box-shadow: 0 4px 14px rgba(148,163,184,.3); }
+</style>
+{% endblock %}
+
+

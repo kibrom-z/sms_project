@@ -1,0 +1,269 @@
+{% extends 'base.html' %}
+
+{% block title %}Student Registration{% endblock %}
+
+{% block content %}
+<div class="signup-container">
+    <div class="signup-panel">
+        <div class="panel-header">
+            <h2>Student Registration</h2>
+            <p>Create your student account</p>
+        </div>
+        
+        <form method="post" class="signup-form">
+            {% csrf_token %}
+
+            {% if form.non_field_errors %}
+            <div class="error-message" style="margin-bottom:10px;">
+                {% for err in form.non_field_errors %}<div>{{ err }}</div>{% endfor %}
+            </div>
+            {% endif %}
+            
+            <div class="form-row">
+                <div class="form-group{% if form.f_name.errors %} error{% endif %}">
+                    <label for="first_name">First Name *</label>
+                    <input type="text" id="first_name" name="first_name" value="{{ form.first_name.value|default_if_none:'' }}" required>
+                    {% if form.first_name.errors %}
+                        <div class="error-message">{{ form.first_name.errors.0 }}</div>
+                    {% endif %}
+                </div>
+                <div class="form-group{% if form.last_name.errors %} error{% endif %}">
+                    <label for="last_name">Last Name *</label>
+                    <input type="text" id="last_name" name="last_name" value="{{ form.last_name.value|default_if_none:'' }}" required>
+                    {% if form.last_name.errors %}
+                        <div class="error-message">{{ form.last_name.errors.0 }}</div>
+                    {% endif %}
+                </div>
+            </div>
+            
+            <div class="form-row">
+                <div class="form-group{% if form.sex.errors %} error{% endif %}">
+                    <label for="sex">Sex *</label>
+                    <select id="sex" name="sex" required>
+                        <option value="" {% if not form.sex.value %}selected{% endif %}>Select Gender</option>
+                        <option value="M" {% if form.sex.value == 'M' %}selected{% endif %}>Male</option>
+                        <option value="F" {% if form.sex.value == 'F' %}selected{% endif %}>Female</option>
+                        <option value="O" {% if form.sex.value == 'O' %}selected{% endif %}>Other</option>
+                    </select>
+                    {% if form.sex.errors %}
+                        <div class="error-message">{{ form.sex.errors.0 }}</div>
+                    {% endif %}
+                </div>
+                <div class="form-group{% if form.batch.errors %} error{% endif %}">
+                    <label for="batch">Batch *</label>
+                    <input type="text" id="batch" name="batch" placeholder="e.g., 2024" value="{{ form.batch.value|default_if_none:'' }}" required>
+                    {% if form.batch.errors %}
+                        <div class="error-message">{{ form.batch.errors.0 }}</div>
+                    {% endif %}
+                </div>
+            </div>
+            
+            <div class="form-group{% if form.email.errors %} error{% endif %}">
+                <label for="email">Email *</label>
+                <input type="email" id="email" name="email" value="{{ form.email.value|default_if_none:'' }}" required>
+                {% if form.email.errors %}
+                    <div class="error-message">{{ form.email.errors.0 }}</div>
+                {% endif %}
+            </div>
+            
+            <div class="form-group{% if form.username.errors %} error{% endif %}">
+                <label for="username">Username *</label>
+                <input type="text" id="username" name="username" value="{{ form.username.value|default_if_none:'' }}" required>
+                {% if form.username.errors %}
+                    <div class="error-message">{{ form.username.errors.0 }}</div>
+                {% endif %}
+            </div>
+            
+            <div class="form-group{% if form.password1.errors %} error{% endif %}">
+                <label for="password1">Password *</label>
+                <input type="password" id="password1" name="password1" required>
+                {% if form.password1.errors %}
+                    <div class="error-message">{{ form.password1.errors.0 }}</div>
+                {% endif %}
+            </div>
+            
+            <div class="form-group{% if form.password2.errors %} error{% endif %}">
+                <label for="password2">Confirm Password *</label>
+                <input type="password" id="password2" name="password2" required>
+                {% if form.password2.errors %}
+                    <div class="error-message">{{ form.password2.errors.0 }}</div>
+                {% endif %}
+            </div>
+            
+            <div class="form-actions">
+                <button type="submit" class="register-btn">Register</button>
+            </div>
+            
+            <div class="login-link">
+                <p>Already have an account? <a href="{% url 'login' %}">Login here</a></p>
+            </div>
+        </form>
+    </div>
+</div>
+
+<style>
+.signup-container {
+    min-height: calc(100vh - 200px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 20px;
+    position: relative;
+    z-index: 10;
+}
+
+.signup-panel {
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+    padding: 40px;
+    width: 100%;
+    max-width: 500px;
+    backdrop-filter: blur(10px);
+}
+
+.panel-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.panel-header h2 {
+    color: #333;
+    font-size: 2rem;
+    margin-bottom: 10px;
+    font-weight: 700;
+}
+
+.panel-header p {
+    color: #666;
+    font-size: 1rem;
+    margin: 0;
+}
+
+.signup-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.form-group label {
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 8px;
+    font-size: 0.9rem;
+}
+
+.form-group input,
+.form-group select {
+    padding: 12px 16px;
+    border: 2px solid #e1e5e9;
+    border-radius: 10px;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    background: #f8f9fa;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    outline: none;
+    border-color: #667eea;
+    background: white;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+.form-group input::placeholder {
+    color: #999;
+}
+
+.form-actions {
+    margin-top: 10px;
+}
+
+.register-btn {
+    width: 100%;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border: none;
+    padding: 15px;
+    border-radius: 10px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+}
+
+.register-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+}
+
+.login-link {
+    text-align: center;
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 1px solid #e1e5e9;
+}
+
+.login-link p {
+    margin: 0;
+    color: #666;
+}
+
+.login-link a {
+    color: #667eea;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.login-link a:hover {
+    text-decoration: underline;
+}
+
+/* Error styling */
+.error-message {
+    color: #dc3545;
+    font-size: 0.85rem;
+    margin-top: 5px;
+}
+
+.form-group.error input,
+.form-group.error select {
+    border-color: #dc3545;
+}
+
+/* Responsive design */
+@media (max-width: 600px) {
+    .signup-panel {
+        padding: 30px 20px;
+        margin: 20px;
+    }
+    
+    .form-row {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+    
+    .panel-header h2 {
+        font-size: 1.5rem;
+    }
+    
+    .signup-container {
+        padding: 20px 10px;
+    }
+}
+</style>
+{% endblock %}
+
+

@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+
+{% block title %}Teacher Dashboard{% endblock %}
+
+{% block content %}
+<div style="max-width:1000px;margin:40px auto;padding:0 20px;">
+  <h2 style="margin-bottom:16px;">Teacher Dashboard</h2>
+  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;">
+    <div style="background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:16px;">
+      <h3 style="margin:0 0 8px;">Course Management</h3>
+      <p style="margin:0 0 12px;color:#6b7280;">Create and manage courses you teach.</p>
+      <div style="display:flex;flex-direction:column;gap:8px;">
+        <a href="{% url 'teacher_manage_courses' %}" style="color:#2563eb;text-decoration:none;">Manage courses</a>
+        <a href="{% url 'teacher_assigned_courses' %}" style="color:#2563eb;text-decoration:none;">Assigned courses</a>
+        <a href="{% url 'teacher_course_students' %}" style="color:#2563eb;text-decoration:none;">View course students</a>
+        <a href="{% url 'teacher_upload_materials' %}" style="color:#2563eb;text-decoration:none;">Upload materials</a>
+      </div>
+    </div>
+
+    <div style="background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:16px;">
+      <h3 style="margin:0 0 8px;">Assignment Management</h3>
+      <p style="margin:0 0 12px;color:#6b7280;">Create, publish, grade, and communicate.</p>
+      <div style="display:flex;flex-direction:column;gap:8px;">
+        <a href="{% url 'teacher_assignments' %}" style="color:#2563eb;text-decoration:none;">Assignments</a>
+        <a href="{% url 'teacher_attendance' %}" style="color:#2563eb;text-decoration:none;">Attendance</a>
+        <a href="{% url 'teacher_grades' %}" style="color:#2563eb;text-decoration:none;">Grades</a>
+        <a href="{% url 'teacher_announcements' %}" style="color:#2563eb;text-decoration:none;">Announcements</a>
+      </div>
+    </div>
+
+    <a href="{% url 'teacher_profile' %}" style="text-decoration:none;color:inherit;">
+      <div style="background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:16px;">
+        <h3 style="margin:0 0 8px;">Profile Management</h3>
+        <p style="margin:0;color:#6b7280;">View and update your profile.</p>
+      </div>
+    </a>
+  </div>
+</div>
+{% endblock %}

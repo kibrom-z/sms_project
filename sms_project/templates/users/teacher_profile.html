@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+
+{% block title %}Profile Management{% endblock %}
+
+{% block content %}
+<div style="max-width:800px;margin:40px auto;padding:0 20px;">
+  <h2 style="margin-bottom:16px;">Profile Management</h2>
+  <p style="margin:0 0 16px;color:#6b7280;">Update your personal details or change your password.</p>
+
+  <div style="display:flex;flex-direction:column;gap:12px;">
+    <a href="{% url 'teacher_profile_update' %}" style="padding:12px 16px;border:1px solid #e5e7eb;border-radius:8px;background:#fff;text-decoration:none;color:#111827;">Update personal details</a>
+    <a href="{% url 'teacher_change_password' %}" style="padding:12px 16px;border:1px solid #e5e7eb;border-radius:8px;background:#fff;text-decoration:none;color:#111827;">Change password</a>
+  </div>
+</div>
+{% endblock %}

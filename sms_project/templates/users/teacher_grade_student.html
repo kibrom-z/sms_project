@@ -1,0 +1,135 @@
+{% extends 'base.html' %}
+
+{% block title %}Grade Student{% endblock %}
+
+{% block content %}
+<div style="max-width:800px;margin:40px auto;padding:0 20px;">
+    <div style="margin-bottom:24px;">
+        <a href="{% url 'teacher_grades' %}" style="color:#2563eb;text-decoration:none;display:inline-flex;align-items:center;gap:8px;">
+            <i class="fas fa-arrow-left"></i> Back to Grades
+        </a>
+    </div>
+
+    <div style="background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:24px;">
+        <h2 style="margin-bottom:16px;color:#374151;">
+            <i class="fas fa-user-graduate"></i> Grade Student
+        </h2>
+        
+        <div style="background:#f9fafb;border-radius:8px;padding:16px;margin-bottom:24px;">
+            <h3 style="margin:0 0 8px;color:#374151;">Student Information</h3>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+                <div>
+                    <strong>Name:</strong> {{ student.user.first_name }} {{ student.user.last_name }}
+                </div>
+                <div>
+                    <strong>Student ID:</strong> {{ student.student_id }}
+                </div>
+                <div>
+                    <strong>Course:</strong> {{ course.code }} - {{ course.title }}
+                </div>
+                <div>
+                    <strong>Department:</strong> {{ student.department }}
+                </div>
+            </div>
+        </div>
+
+        {% if latest_grade %}
+            <div style="background:#f0fdf4;border:1px solid #bbf7d0;border-radius:8px;padding:16px;margin-bottom:24px;">
+                <h4 style="margin:0 0 8px;color:#166534;">
+                    <i class="fas fa-info-circle"></i> Current Grade
+                </h4>
+                <div style="display:flex;gap:16px;align-items:center;">
+                    <div>
+                        <strong>Score:</strong> <span style="color:#059669;font-weight:600;">{{ latest_grade.score }}</span>
+                    </div>
+                    {% if latest_grade.letter %}
+                        <div>
+                            <strong>Letter Grade:</strong> <span style="color:#059669;font-weight:600;">{{ latest_grade.letter }}</span>
+                        </div>
+                    {% endif %}
+                    <div>
+                        <strong>Last Updated:</strong> {{ latest_grade.recorded_at|date:"M d, Y H:i" }}
+                    </div>
+                </div>
+            </div>
+        {% endif %}
+
+        <form method="post" style="margin-top:24px;">
+            {% csrf_token %}
+            
+            <div style="margin-bottom:20px;">
+                <label for="{{ form.score.id_for_label }}" style="display:block;margin-bottom:8px;font-weight:600;color:#374151;">
+                    <i class="fas fa-percentage"></i> Score (0-100)
+                </label>
+                {{ form.score }}
+                {% if form.score.errors %}
+                    <div style="color:#dc2626;font-size:14px;margin-top:4px;">
+                        {% for error in form.score.errors %}
+                            {{ error }}
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            </div>
+
+            <div style="margin-bottom:24px;">
+                <label for="{{ form.letter.id_for_label }}" style="display:block;margin-bottom:8px;font-weight:600;color:#374151;">
+                    <i class="fas fa-star"></i> Letter Grade (Optional)
+                </label>
+                {{ form.letter }}
+                <div style="color:#6b7280;font-size:14px;margin-top:4px;">
+                    Valid grades: A+, A, A-, B+, B, B-, C+, C, C-, D+, D, D-, F
+                </div>
+                {% if form.letter.errors %}
+                    <div style="color:#dc2626;font-size:14px;margin-top:4px;">
+                        {% for error in form.letter.errors %}
+                            {{ error }}
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            </div>
+
+            <div style="display:flex;gap:12px;justify-content:flex-end;">
+                <a href="{% url 'teacher_grades' %}" 
+                   style="padding:12px 24px;border:1px solid #d1d5db;border-radius:8px;text-decoration:none;color:#374151;background:#fff;">
+                    Cancel
+                </a>
+                <button type="submit" 
+                        style="padding:12px 24px;background:#2563eb;color:#fff;border:none;border-radius:8px;cursor:pointer;font-weight:600;">
+                    {% if latest_grade %}
+                        <i class="fas fa-save"></i> Update Grade
+                    {% else %}
+                        <i class="fas fa-plus"></i> Record Grade
+                    {% endif %}
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<style>
+.form-control {
+    width: 100%;
+    padding: 12px 16px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    font-size: 16px;
+    transition: border-color 0.3s ease;
+}
+
+.form-control:focus {
+    outline: none;
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+button:hover {
+    background: #1d4ed8 !important;
+}
+
+@media (max-width: 768px) {
+    .grid-template-columns {
+        grid-template-columns: 1fr !important;
+    }
+}
+</style>
+{% endblock %}

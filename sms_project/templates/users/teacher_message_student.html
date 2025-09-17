@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+
+{% block title %}Message {{ student.user.first_name }}{% endblock %}
+
+{% block content %}
+<div style="max-width:800px;margin:40px auto;padding:0 20px;">
+  <a href="{% url 'teacher_assignments' %}" style="text-decoration:none;color:#2563eb;">← Back to submissions</a>
+  <h2 style="margin:8px 0 16px;">{{ course.code }} - {{ course.title }}</h2>
+  <h3 style="margin:0 0 12px;">Conversation with {{ student.user.first_name }} {{ student.user.last_name }}</h3>
+
+  <div style="background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:16px;margin-bottom:16px;max-height:380px;overflow:auto;">
+    {% for m in thread %}
+      <div style="margin-bottom:12px;">
+        <div style="font-size:12px;color:#9ca3af;">{{ m.created_at|date:"M d, Y H:i" }} • {{ m.sender|capfirst }}</div>
+        {% if m.text %}<div style="margin:4px 0;">{{ m.text }}</div>{% endif %}
+        {% if m.file %}<a href="{{ m.file.url }}" target="_blank" style="color:#2563eb;">Download attachment</a>{% endif %}
+      </div>
+    {% empty %}
+      <div style="color:#6b7280;">No messages yet.</div>
+    {% endfor %}
+  </div>
+
+  <form method="post" enctype="multipart/form-data" style="display:flex;flex-direction:column;gap:12px;">
+    {% csrf_token %}
+    <div>
+      <label style="display:block;margin-bottom:6px;color:#374151;">Message</label>
+      {{ form.text }}
+    </div>
+    <div>
+      <label style="display:block;margin-bottom:6px;color:#374151;">Attachment (optional)</label>
+      {{ form.file }}
+    </div>
+    <div style="display:flex;justify-content:flex-end;gap:10px;">
+      <button type="submit" style="padding:10px 16px;background:#2563eb;color:#fff;border:none;border-radius:8px;cursor:pointer;">Send</button>
+    </div>
+  </form>
+</div>
+{% endblock %}

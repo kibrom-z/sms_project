@@ -1,0 +1,108 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ course.code }} Materials{% endblock %}
+
+{% block content %}
+<div style="max-width:900px;margin:40px auto;padding:0 20px;">
+  <a href="{% url 'student_browse_courses' %}" style="text-decoration:none;color:#2563eb;">← Back to my courses</a>
+  <h2 style="margin:8px 0 16px;">{{ course.code }} - {{ course.title }}</h2>
+  {% if course.description %}
+    <p style="margin:0 0 16px;color:#6b7280;">{{ course.description }}</p>
+  {% endif %}
+
+  {% if grade %}
+    <div style="background:#f0fdf4;border:1px solid #bbf7d0;border-radius:10px;padding:16px;margin-bottom:24px;">
+      <h3 style="margin:0 0 8px;color:#166534;">
+        <i class="fas fa-chart-line"></i> Your Grade
+      </h3>
+      <div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap;">
+        <div>
+          <strong>Score:</strong> <span style="color:#059669;font-weight:600;font-size:18px;">{{ grade.score }}</span>
+        </div>
+        {% if grade.letter %}
+          <div>
+            <strong>Letter Grade:</strong> <span style="color:#059669;font-weight:600;font-size:18px;">{{ grade.letter }}</span>
+          </div>
+        {% endif %}
+        <div>
+          <strong>Recorded:</strong> {{ grade.recorded_at|date:"M d, Y" }}
+        </div>
+      </div>
+    </div>
+  {% endif %}
+
+  {% if messages %}
+    <div style="margin:12px 0 16px;">
+      {% for message in messages %}
+        <div style="padding:10px;border-radius:8px;margin-bottom:8px;{% if message.tags == 'success' %}background:#d1fae5;color:#065f46;border:1px solid #a7f3d0;{% elif message.tags == 'error' %}background:#fee2e2;color:#991b1b;border:1px solid #fca5a5;{% else %}background:#dbeafe;color:#1e40af;border:1px solid #93c5fd;{% endif %}">{{ message }}</div>
+      {% endfor %}
+    </div>
+  {% endif %}
+
+  <div style="background:#fff;border:1px solid #e5e7eb;border-radius:10px;padding:16px;margin-bottom:24px;">
+    <h3 style="margin:0 0 12px;">Submit to Teacher</h3>
+    <form method="post" enctype="multipart/form-data" style="display:flex;flex-direction:column;gap:12px;">
+      {% csrf_token %}
+      <div>
+        <label style="display:block;margin-bottom:6px;color:#374151;">Message</label>
+        {{ form.message }}
+      </div>
+      <div>
+        <label style="display:block;margin-bottom:6px;color:#374151;">Attachment (optional)</label>
+        {{ form.file }}
+      </div>
+      <div style="display:flex;justify-content:flex-end;gap:10px;">
+        <button type="submit" style="padding:10px 16px;background:#2563eb;color:#fff;border:none;border-radius:8px;cursor:pointer;">Submit</button>
+      </div>
+    </form>
+  </div>
+
+  <h3 style="margin:0 0 12px;">Course Materials</h3>
+  {% if materials %}
+    <div style="display:flex;flex-direction:column;gap:12px;margin-bottom:24px;">
+      {% for m in materials %}
+        <div style="background:#fff;border:1px solid #e5e7eb;border-radius:10px;padding:16px;display:flex;justify-content:space-between;align-items:center;">
+          <div>
+            <div style="font-weight:600;">{{ m.title }}</div>
+            {% if m.description %}
+              <div style="color:#6b7280;font-size:14px;">{{ m.description }}</div>
+            {% endif %}
+            <div style="color:#9ca3af;font-size:12px;">Uploaded {{ m.uploaded_at|date:"M d, Y H:i" }}</div>
+          </div>
+          <a href="{{ m.file.url }}" target="_blank" style="padding:8px 14px;border:1px solid #d1d5db;border-radius:8px;text-decoration:none;color:#111827;background:#f3f4f6;">Download</a>
+        </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <div style="background:#fff;border:1px solid #e5e7eb;border-radius:10px;padding:24px;text-align:center;color:#6b7280;">No materials uploaded for this course yet.</div>
+  {% endif %}
+
+  {% if submissions %}
+    <h3 style="margin:20px 0 12px;">Your Submissions</h3>
+    <div style="display:flex;flex-direction:column;gap:10px;">
+      {% for s in submissions %}
+        <div style="background:#fff;border:1px solid #e5e7eb;border-radius:10px;padding:12px;">
+          {% if s.message %}<div style="margin-bottom:6px;">{{ s.message }}</div>{% endif %}
+          {% if s.file %}<a href="{{ s.file.url }}" target="_blank" style="color:#2563eb;">Download attachment</a>{% endif %}
+          <div style="color:#9ca3af;font-size:12px;margin-top:4px;">Submitted {{ s.submitted_at|date:"M d, Y H:i" }}</div>
+        </div>
+      {% endfor %}
+    </div>
+  {% endif %}
+
+  {% if thread %}
+    <h3 style="margin:20px 0 12px;">Messages with Teacher</h3>
+    <div style="background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:16px;max-height:380px;overflow:auto;">
+      {% for m in thread %}
+        <div style="margin-bottom:12px;">
+          <div style="font-size:12px;color:#9ca3af;">{{ m.created_at|date:"M d, Y H:i" }} • {{ m.sender|capfirst }}</div>
+          {% if m.text %}<div style="margin:4px 0;">{{ m.text }}</div>{% endif %}
+          {% if m.file %}<a href="{{ m.file.url }}" target="_blank" style="color:#2563eb;">Download attachment</a>{% endif %}
+        </div>
+      {% empty %}
+        <div style="color:#6b7280;">No messages yet.</div>
+      {% endfor %}
+    </div>
+  {% endif %}
+</div>
+{% endblock %}

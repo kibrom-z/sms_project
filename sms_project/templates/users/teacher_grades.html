@@ -1,0 +1,105 @@
+{% extends 'base.html' %}
+
+{% block title %}Grades Management{% endblock %}
+
+{% block content %}
+<div style="max-width:1200px;margin:40px auto;padding:0 20px;">
+    <h2 style="margin-bottom:16px;"><i class="fas fa-chart-line"></i> Grades Management</h2>
+    <p style="margin:0 0 24px;color:#6b7280;">Manage and record grades for your students across all courses.</p>
+
+    {% if course_data %}
+        {% for item in course_data %}
+            <div style="background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:20px;margin-bottom:20px;">
+                <h3 style="margin:0 0 16px;color:#374151;">
+                    <i class="fas fa-book"></i> {{ item.course.code }} - {{ item.course.title }}
+                </h3>
+                
+                {% if item.students %}
+                    <div style="overflow-x:auto;">
+                        <table style="width:100%;border-collapse:collapse;margin-top:16px;">
+                            <thead>
+                                <tr style="background:#f9fafb;border-bottom:2px solid #e5e7eb;">
+                                    <th style="padding:12px;text-align:left;font-weight:600;color:#374151;">Student Name</th>
+                                    <th style="padding:12px;text-align:left;font-weight:600;color:#374151;">Student ID</th>
+                                    <th style="padding:12px;text-align:center;font-weight:600;color:#374151;">Score</th>
+                                    <th style="padding:12px;text-align:center;font-weight:600;color:#374151;">Letter Grade</th>
+                                    <th style="padding:12px;text-align:center;font-weight:600;color:#374151;">Last Updated</th>
+                                    <th style="padding:12px;text-align:center;font-weight:600;color:#374151;">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for student_data in item.students %}
+                                    <tr style="border-bottom:1px solid #f3f4f6;">
+                                        <td style="padding:12px;color:#374151;">
+                                            <strong>{{ student_data.student.user.first_name }} {{ student_data.student.user.last_name }}</strong>
+                                        </td>
+                                        <td style="padding:12px;color:#6b7280;">{{ student_data.student.student_id }}</td>
+                                        <td style="padding:12px;text-align:center;">
+                                            {% if student_data.latest_grade %}
+                                                <span style="font-weight:600;color:#059669;">{{ student_data.latest_grade.score }}</span>
+                                            {% else %}
+                                                <span style="color:#9ca3af;font-style:italic;">Not graded</span>
+                                            {% endif %}
+                                        </td>
+                                        <td style="padding:12px;text-align:center;">
+                                            {% if student_data.latest_grade and student_data.latest_grade.letter %}
+                                                <span style="font-weight:600;color:#059669;">{{ student_data.latest_grade.letter }}</span>
+                                            {% else %}
+                                                <span style="color:#9ca3af;font-style:italic;">-</span>
+                                            {% endif %}
+                                        </td>
+                                        <td style="padding:12px;text-align:center;color:#6b7280;font-size:14px;">
+                                            {% if student_data.latest_grade %}
+                                                {{ student_data.latest_grade.recorded_at|date:"M d, Y" }}
+                                            {% else %}
+                                                -
+                                            {% endif %}
+                                        </td>
+                                        <td style="padding:12px;text-align:center;">
+                                            <a href="{% url 'teacher_grade_student' item.course.id student_data.student.id %}" 
+                                               style="padding:8px 16px;background:#2563eb;color:#fff;border-radius:6px;text-decoration:none;font-size:14px;">
+                                                {% if student_data.has_grade %}
+                                                    <i class="fas fa-edit"></i> Update Grade
+                                                {% else %}
+                                                    <i class="fas fa-plus"></i> Add Grade
+                                                {% endif %}
+                                            </a>
+                                        </td>
+                                    </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                {% else %}
+                    <div style="text-align:center;padding:40px;color:#6b7280;">
+                        <i class="fas fa-users" style="font-size:3rem;margin-bottom:16px;color:#d1d5db;"></i>
+                        <p>No students enrolled in this course yet.</p>
+                    </div>
+                {% endif %}
+            </div>
+        {% endfor %}
+    {% else %}
+        <div style="text-align:center;padding:60px 20px;color:#6b7280;">
+            <i class="fas fa-chalkboard-teacher" style="font-size:4rem;margin-bottom:20px;color:#d1d5db;"></i>
+            <h3 style="margin-bottom:12px;color:#374151;">No Courses Found</h3>
+            <p>You don't have any assigned courses yet. Contact your administrator to get assigned to courses.</p>
+        </div>
+    {% endif %}
+</div>
+
+<style>
+@media (max-width: 768px) {
+    table {
+        font-size: 14px;
+    }
+    
+    th, td {
+        padding: 8px 6px !important;
+    }
+    
+    .mobile-hide {
+        display: none;
+    }
+}
+</style>
+{% endblock %}

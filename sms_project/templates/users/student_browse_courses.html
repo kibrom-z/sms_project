@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+
+{% block title %}My Courses{% endblock %}
+
+{% block content %}
+<div style="max-width:1000px;margin:40px auto;padding:0 20px;">
+  <h2 style="margin-bottom:16px;">My Enrolled Courses</h2>
+  
+  {% if enrollments %}
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;">
+      {% for enr in enrollments %}
+        <a href="{% url 'student_course_materials' enr.course.id %}" style="text-decoration:none;color:inherit;">
+          <div style="background:#fff;border:1px solid #e5e7eb;border-radius:10px;padding:16px;">
+            <h3 style="margin:0 0 6px;">{{ enr.course.code }} - {{ enr.course.title }}</h3>
+            {% if enr.course.description %}
+              <p style="margin:0 0 8px;color:#6b7280;">{{ enr.course.description|truncatewords:20 }}</p>
+            {% endif %}
+            <div style="color:#6b7280;font-size:14px;">Teacher: {{ enr.course.teacher.user.first_name }} {{ enr.course.teacher.user.last_name }}</div>
+            
+            {% with enr.grades.all|first as grade %}
+              {% if grade %}
+                <div style="margin-top:12px;padding:8px 12px;background:#f0fdf4;border-radius:6px;border:1px solid #bbf7d0;">
+                  <div style="display:flex;justify-content:space-between;align-items:center;">
+                    <span style="color:#166534;font-weight:600;">
+                      <i class="fas fa-chart-line"></i> Grade: {{ grade.score }}
+                    </span>
+                    {% if grade.letter %}
+                      <span style="color:#059669;font-weight:600;">{{ grade.letter }}</span>
+                    {% endif %}
+                  </div>
+                </div>
+              {% endif %}
+            {% endwith %}
+          </div>
+        </a>
+      {% endfor %}
+    </div>
+  {% else %}
+    <div style="background:#fff;border:1px solid #e5e7eb;border-radius:10px;padding:24px;text-align:center;color:#6b7280;">You're not enrolled in any courses yet.</div>
+  {% endif %}
+</div>
+{% endblock %}

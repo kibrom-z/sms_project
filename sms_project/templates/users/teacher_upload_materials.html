@@ -1,0 +1,155 @@
+{% extends 'base.html' %}
+
+{% block title %}Upload Course Materials{% endblock %}
+
+{% block content %}
+<div style="max-width:800px;margin:40px auto;padding:0 20px;">
+  <h2 style="margin-bottom:24px;">Upload Course Materials</h2>
+  
+  {% if messages %}
+    <div style="margin-bottom:20px;">
+      {% for message in messages %}
+        <div style="padding:12px;border-radius:8px;margin-bottom:8px;{% if message.tags == 'success' %}background:#d1fae5;color:#065f46;border:1px solid #a7f3d0;{% elif message.tags == 'error' %}background:#fee2e2;color:#991b1b;border:1px solid #fca5a5;{% else %}background:#dbeafe;color:#1e40af;border:1px solid #93c5fd;{% endif %}">
+          {{ message }}
+        </div>
+      {% endfor %}
+    </div>
+  {% endif %}
+  
+  <div style="background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:24px;margin-bottom:24px;">
+    <h3 style="margin:0 0 20px;color:#374151;">Upload New Material</h3>
+    
+    <form method="post" enctype="multipart/form-data" style="display:flex;flex-direction:column;gap:20px;">
+      {% csrf_token %}
+      
+      <div>
+        <label for="{{ form.course.id_for_label }}" style="display:block;margin-bottom:8px;font-weight:500;color:#374151;">Course *</label>
+        {{ form.course }}
+        {% if form.course.errors %}
+          <div style="color:#dc2626;font-size:14px;margin-top:4px;">{{ form.course.errors.0 }}</div>
+        {% endif %}
+      </div>
+      
+      <div>
+        <label for="{{ form.title.id_for_label }}" style="display:block;margin-bottom:8px;font-weight:500;color:#374151;">Material Title *</label>
+        {{ form.title }}
+        {% if form.title.errors %}
+          <div style="color:#dc2626;font-size:14px;margin-top:4px;">{{ form.title.errors.0 }}</div>
+        {% endif %}
+      </div>
+      
+      <div>
+        <label for="{{ form.description.id_for_label }}" style="display:block;margin-bottom:8px;font-weight:500;color:#374151;">Description</label>
+        {{ form.description }}
+        {% if form.description.errors %}
+          <div style="color:#dc2626;font-size:14px;margin-top:4px;">{{ form.description.errors.0 }}</div>
+        {% endif %}
+      </div>
+      
+      <div>
+        <label for="{{ form.file.id_for_label }}" style="display:block;margin-bottom:8px;font-weight:500;color:#374151;">File *</label>
+        <div style="border:2px dashed #d1d5db;border-radius:8px;padding:20px;text-align:center;background:#f9fafb;">
+          <div style="margin-bottom:12px;">
+            <svg style="width:48px;height:48px;color:#9ca3af;margin:0 auto;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"></path>
+            </svg>
+          </div>
+          <div style="margin-bottom:8px;color:#374151;font-weight:500;">Click to select file</div>
+          <div style="color:#6b7280;font-size:14px;margin-bottom:16px;">PDF, DOC, PPT, TXT, ZIP, RAR files accepted</div>
+          {{ form.file }}
+        </div>
+        {% if form.file.errors %}
+          <div style="color:#dc2626;font-size:14px;margin-top:8px;">{{ form.file.errors.0 }}</div>
+        {% endif %}
+      </div>
+      
+      <div style="display:flex;gap:12px;justify-content:flex-end;margin-top:12px;">
+        <a href="{% url 'teacher_dashboard' %}" style="padding:12px 24px;border:1px solid #d1d5db;border-radius:8px;text-decoration:none;color:#374151;background:#fff;">Cancel</a>
+        <button type="submit" style="padding:12px 24px;background:#2563eb;color:#fff;border:none;border-radius:8px;cursor:pointer;font-weight:500;">Upload Material</button>
+      </div>
+    </form>
+  </div>
+  
+  {% if materials %}
+    <div style="background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:24px;">
+      <h3 style="margin:0 0 20px;color:#374151;">Your Uploaded Materials</h3>
+      <div style="display:flex;flex-direction:column;gap:12px;">
+        {% for material in materials %}
+          <div style="border:1px solid #e5e7eb;border-radius:8px;padding:16px;">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px;">
+              <div>
+                <h4 style="margin:0 0 4px;color:#111827;">{{ material.title }}</h4>
+                <p style="margin:0 0 4px;color:#6b7280;font-size:14px;">Course: {{ material.course.code }} - {{ material.course.title }}</p>
+                {% if material.description %}
+                  <p style="margin:0 0 4px;color:#374151;font-size:14px;">{{ material.description }}</p>
+                {% endif %}
+                <p style="margin:0;color:#9ca3af;font-size:12px;">Uploaded: {{ material.uploaded_at|date:"M d, Y H:i" }}</p>
+              </div>
+              <a href="{{ material.file.url }}" target="_blank" style="padding:8px 16px;background:#f3f4f6;color:#374151;text-decoration:none;border-radius:6px;font-size:14px;border:1px solid #d1d5db;">Download</a>
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+  {% else %}
+    <div style="background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:24px;text-align:center;">
+      <div style="color:#6b7280;margin-bottom:8px;">No materials uploaded yet</div>
+      <div style="color:#9ca3af;font-size:14px;">Upload your first course material using the form above</div>
+    </div>
+  {% endif %}
+</div>
+
+<style>
+  .form-input, .form-textarea, .form-file-input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    font-size: 14px;
+    transition: border-color 0.2s;
+  }
+  
+  .form-input:focus, .form-textarea:focus {
+    outline: none;
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+  }
+  
+  .form-textarea {
+    resize: vertical;
+    min-height: 100px;
+  }
+  
+  .form-file-input {
+    cursor: pointer;
+  }
+  
+  .form-file-input::-webkit-file-upload-button {
+    visibility: hidden;
+    width: 0;
+  }
+  
+  .form-file-input::before {
+    content: 'Choose File';
+    display: inline-block;
+    background: #2563eb;
+    color: white;
+    padding: 8px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+  }
+  
+  .form-file-input:hover::before {
+    background: #1d4ed8;
+  }
+  
+  button[type="submit"]:hover {
+    background: #1d4ed8;
+  }
+  
+  a:hover {
+    opacity: 0.8;
+  }
+</style>
+{% endblock %}

@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+
+{% block title %}Assignments{% endblock %}
+
+{% block content %}
+<div style="max-width:1000px;margin:40px auto;padding:0 20px;">
+  <h2 style="margin-bottom:16px;">Student Submissions</h2>
+  {% if course_data %}
+    {% for item in course_data %}
+      <div style="background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:16px;margin-bottom:16px;">
+        <h3 style="margin:0 0 8px;">{{ item.course.code }} - {{ item.course.title }}</h3>
+        {% if item.submissions %}
+          <div style="display:flex;flex-direction:column;gap:10px;">
+            {% for s in item.submissions %}
+              <div style="border:1px solid #e5e7eb;border-radius:8px;padding:12px;display:flex;justify-content:space-between;align-items:center;">
+                <div>
+                  <div style="font-weight:600;">{{ s.student.user.first_name }} {{ s.student.user.last_name }} ({{ s.student.user.username }})</div>
+                  {% if s.message %}<div style="color:#374151;">{{ s.message|truncatewords:20 }}</div>{% endif %}
+                  <div style="color:#9ca3af;font-size:12px;">Submitted {{ s.submitted_at|date:"M d, Y H:i" }}</div>
+                </div>
+                <div style="display:flex;gap:8px;align-items:center;">
+                  {% if s.file %}<a href="{{ s.file.url }}" target="_blank" style="padding:8px 12px;border:1px solid #d1d5db;border-radius:6px;text-decoration:none;">Download</a>{% endif %}
+                  <a href="{% url 'teacher_message_student' item.course.id s.student.id %}" style="padding:8px 12px;background:#2563eb;color:#fff;border-radius:6px;text-decoration:none;">Message</a>
+                </div>
+              </div>
+            {% endfor %}
+          </div>
+        {% else %}
+          <div style="color:#6b7280;">No submissions yet.</div>
+        {% endif %}
+      </div>
+    {% endfor %}
+  {% else %}
+    <div style="background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:24px;text-align:center;color:#6b7280;">No courses or submissions to show.</div>
+  {% endif %}
+</div>
+{% endblock %}

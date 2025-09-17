@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+
+{% block title %}Update Profile{% endblock %}
+
+{% block content %}
+<div style="max-width:700px;margin:40px auto;padding:0 20px;">
+  <h2 style="margin-bottom:16px;">Update Personal Details</h2>
+  
+  {% if messages %}
+    <div style="margin-bottom:16px;">
+      {% for message in messages %}
+        <div style="padding:12px;border-radius:8px;margin-bottom:8px;{% if message.tags == 'success' %}background:#d1fae5;color:#065f46;border:1px solid #a7f3d0;{% elif message.tags == 'error' %}background:#fee2e2;color:#991b1b;border:1px solid #fca5a5;{% else %}background:#dbeafe;color:#1e40af;border:1px solid #93c5fd;{% endif %}">{{ message }}</div>
+      {% endfor %}
+    </div>
+  {% endif %}
+
+  <form method="post" style="display:flex;flex-direction:column;gap:16px;">
+    {% csrf_token %}
+    <div>
+      <label style="display:block;margin-bottom:6px;color:#374151;">First name</label>
+      {{ form.first_name }}
+    </div>
+    <div>
+      <label style="display:block;margin-bottom:6px;color:#374151;">Last name</label>
+      {{ form.last_name }}
+    </div>
+    <div>
+      <label style="display:block;margin-bottom:6px;color:#374151;">Email</label>
+      {{ form.email }}
+    </div>
+    <div style="display:flex;gap:12px;justify-content:flex-end;">
+      <a href="{% url 'teacher_profile' %}" style="padding:10px 16px;border:1px solid #d1d5db;border-radius:8px;text-decoration:none;color:#374151;background:#fff;">Cancel</a>
+      <button type="submit" style="padding:10px 16px;background:#2563eb;color:#fff;border:none;border-radius:8px;cursor:pointer;">Save changes</button>
+    </div>
+  </form>
+</div>
+{% endblock %}
